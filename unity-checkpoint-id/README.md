@@ -15,13 +15,17 @@ Give each checkpoint a fixed ID and catch missing or duplicate IDs when Play mod
 4. Create an empty object named `Validator`, add `CheckpointValidator`, and drag both checkpoints into its list.
 5. Press Play.
 
-The Console should show `Checkpoint IDs valid: 2`.
+The Console should show this line:
 
-![Unity Console showing Checkpoint IDs valid: 2](images/step5-console-valid.png)
+```text
+Checkpoint IDs valid: 2
+```
 
-If two checkpoints share an ID, the Console shows an error instead.
+If two checkpoints share an ID, the Console shows an error like this instead:
 
-![Unity Console showing a duplicate checkpoint ID error on Checkpoint_B](images/step6-duplicate-error.png)
+```text
+Duplicate checkpoint ID "level01_entrance" on Checkpoint_B.
+```
 
 ## Scope
 
