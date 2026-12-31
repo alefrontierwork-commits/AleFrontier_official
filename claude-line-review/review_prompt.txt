@@ -1,0 +1,10 @@
+Review only calc.py against HEAD. Do not edit files or run tests.
+Requirement: total(a, b) must return the sum of a and b.
+Use line numbers from the current file, not the old version.
+Report each finding as:
+- Location: relative/path:line
+- Changed code: before -> after
+- Violated requirement:
+- Proposed fix (not applied):
+If the line is uncertain, write NEEDS_CHECK instead of guessing.
+Answer in Korean.
