@@ -6,7 +6,7 @@ Keep leading zeros in CSV order IDs with Excel Power Query.
 
 ## 파일
 
-- `orders.csv`: 가상 주문 3건이에요. 실제 고객 정보는 없어요.
+- `orders.csv`: 가상 주문 1,200건이에요(제목 줄까지 1,201줄). 실제 고객 정보는 없어요.
 
 ## 준비물
 
@@ -15,7 +15,7 @@ Keep leading zeros in CSV order IDs with Excel Power Query.
 
 ## 엑셀에서 하는 방법
 
-1. `orders.csv`를 내려받아요. 더블클릭해서 열지는 마세요.
+1. `orders.csv` 화면에서 [Download raw file] 아이콘을 눌러 내려받아요. 더블클릭해서 열지는 마세요.
 2. 새 통합 문서에서 [데이터] → [텍스트/CSV에서]를 누르고 `orders.csv`를 골라요.
 3. [데이터 변환]을 눌러요.
 4. 오른쪽 [적용된 단계]에서 [변경된 유형]을 지워요.
@@ -31,24 +31,26 @@ Keep leading zeros in CSV order IDs with Excel Power Query.
 
 ## 결과 확인
 
-표가 A1 칸부터 시작하면 E2부터 E6까지 아래 수식을 한 줄씩 넣어요.
+표가 A1 칸부터 시작하면 E2부터 E7까지 아래 수식을 한 줄씩 넣어요.
 
 ```text
 =EXACT(A2,"00123")
 =EXACT(A3,"123")
 =EXACT(A4,"00007")
-=COUNTA(A2:A4)
-=SUM(C2:C4)
+=COUNTA(A2:A1201)
+=SUM(C2:C1201)
+=SUMPRODUCT(--(LEFT(A2:A1201,1)="0"))
 ```
 
-기대 결과예요. LibreOffice 한국어 화면에서는 TRUE가 "참"으로 나와요.
+마지막 수식은 0으로 시작하는 주문번호를 세요. 기대 결과예요. LibreOffice 한국어 화면에서는 TRUE가 "참"으로 나와요.
 
 ```text
 TRUE
 TRUE
 TRUE
-3
-38500
+1200
+74441500
+741
 ```
 
 ## 범위
